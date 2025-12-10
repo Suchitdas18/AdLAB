@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Suchit Das - Full Stack Developer & ML Enthusiast Portfolio">
+    <title>Suchit Das | Full Stack Developer & ML Enthusiast</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00ff88;
+            --secondary: #0a192f;
+            --text: #e6f1ff;
+            --text-secondary: #8892b0;
+            --card-bg: #112240;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a192f 0%, #020c1b 100%);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        nav {
+            background: rgba(10, 25, 47, 0.95);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            min-height: 80vh;
+            padding: 4rem 0;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        #home {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 100vh;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            border-left: 3px solid var(--primary);
+            padding-left: 1rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+            color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .about-text {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .about-text h4 {
+            color: var(--primary);
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .about-text ul {
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .about-text li:before {
+            content: "▹ ";
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .about-text li {
+            margin: 0.5rem 0;
+            color: var(--text-secondary);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.2);
+            border-color: var(--primary);
+        }
+
+        .project-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        .project-card p {
+            color: var(--text-secondary);
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .achievement-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .achievement-card:hover {
+            transform: scale(1.05);
+            border-color: var(--primary);
+        }
+
+        .achievement-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-card .position {
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 2rem auto;
+            text-align: center;
+        }
+
+        .contact-info {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            margin-top: 2rem;
+        }
+
+        .contact-info h4 {
+            color: var(--primary);
+            margin: 1rem 0 0.5rem 0;
+        }
+
+        .contact-info p,
+        .contact-info a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--primary);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: var(--secondary);
+        }
+
+        footer {
+            background: var(--secondary);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .quote {
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .copyright {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Home Section -->
+        <section id="home">
+            <h1>Suchit Das</h1>
+            <p class="subtitle">3rd Year B.Tech CSE @ KIIT | Building things my future self will thank me for.</p>
+            <p class="tagline">"Code is poetry, security is art, AI is the future"</p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn">View My Work</a>
+                <a href="#contact" class="btn">Let's Connect</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Building the Future</h3>
+                    <p>I'm a passionate Full Stack Developer and ML Enthusiast currently pursuing B.Tech in Computer
+                        Science at KIIT University. I love creating innovative solutions that make a real impact.</p>
+                    <p>My journey in tech is driven by curiosity and a desire to solve complex problems. From building
+                        full-stack applications to exploring the depths of machine learning and cybersecurity, I'm
+                        constantly pushing my boundaries.</p>
+                </div>
+                <div class="about-text">
+                    <h4>Currently Learning</h4>
+                    <ul>
+                        <li>Advanced Machine Learning & Deep Learning</li>
+                        <li>Cloud Architecture (AWS, Docker)</li>
+                        <li>Web3 & Blockchain Fundamentals</li>
+                        <li>Advanced Cybersecurity Techniques</li>
+                    </ul>
+                    <h4>What Drives Me</h4>
+                    <ul>
+                        <li>Building tools that solve real problems</li>
+                        <li>Exploring AI/ML applications in everyday life</li>
+                        <li>Securing the digital world</li>
+                        <li>Creating fast, beautiful web experiences</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2>Technical Skills</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Frontend Development</h3>
+                    <ul>
+                        <li>HTML, CSS, JavaScript</li>
+                        <li>React.js</li>
+                        <li>Responsive Design</li>
+                        <li>UI/UX Principles</li>
+                    </ul>
+                    <h3>Backend Development</h3>
+                    <ul>
+                        <li>Node.js & Express</li>
+                        <li>RESTful APIs</li>
+                        <li>Database Management</li>
+                        <li>Authentication & Security</li>
+                    </ul>
+                </div>
+                <div class="about-text">
+                    <h3>Machine Learning & AI</h3>
+                    <ul>
+                        <li>Python Programming</li>
+                        <li>TensorFlow & PyTorch</li>
+                        <li>Computer Vision</li>
+                        <li>Data Analysis</li>
+                    </ul>
+                    <h3>Tools & Technologies</h3>
+                    <ul>
+                        <li>Git & GitHub</li>
+                        <li>AWS Cloud Services</li>
+                        <li>Docker</li>
+                        <li>VS Code</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <h2>Featured Projects</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <h3>💬 WhatsApp Clone</h3>
+                    <p>Real-time messaging platform with OTP authentication, user profiles, and modern chat interface.
+                        Features include message delivery status, typing indicators, and real-time updates.</p>
+                </div>
+                <div class="project-card">
+                    <h3>🎬 Netflix Clone</h3>
+                    <p>Netflix-inspired streaming platform with dynamic movie posters, My List feature, smooth
+                        animations, and professional UI. Perfect pixel-perfect clone with modern web technologies.</p>
+                </div>
+                <div class="project-card">
+                    <h3>🌾 Wheat Disease Detection AI</h3>
+                    <p>ML-powered wheat disease detection system helping farmers identify crop diseases early using
+                        computer vision. Trained on real-world dataset with high accuracy.</p>
+                </div>
+                <div class="project-card">
+                    <h3>🎓 KIIT Pathfinder</h3>
+                    <p>Smart campus navigation and insights platform for KIIT University. Features include admin panel,
+                        real-time updates, and comprehensive documentation.</p>
+                </div>
+                <div class="project-card">
+                    <h3>🌤️ Weather App</h3>
+                    <p>Simple and elegant weather application using React that shows current temperature and weather
+                        conditions for any city. Clean UI with real-time data.</p>
+                </div>
+                <div class="project-card">
+                    <h3>🔐 Cybersecurity Data Analysis</h3>
+                    <p>Analyzing cybersecurity threats and patterns using Python. Data-driven insights for a safer
+                        digital world with comprehensive threat analysis.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="https://github.com/Suchitdas18" class="btn" target="_blank">View All Projects on GitHub</a>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section id="achievements">
+            <h2>Achievements & Certifications</h2>
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <h3>🏅 SIH Internal Hackathon</h3>
+                    <p class="position">Rank 4</p>
+                    <p>Smart India Hackathon internal competition showcasing innovative solutions</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>🏅 Vision Bharat Trust</h3>
+                    <p class="position">1st Position</p>
+                    <p>Winner of Community Challenge for impactful tech solutions</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>🎯 NITR Innovathon 25</h3>
+                    <p class="position">Finalist</p>
+                    <p>Selected as finalist in prestigious national innovation event</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>AWS ML & AI Fundamentals</h3>
+                    <p class="position">Amazon Web Services</p>
+                    <p>Certified in ML and AI fundamentals on AWS platform</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>Data-Driven Cybersecurity</h3>
+                    <p class="position">KIIT University</p>
+                    <p>Python-based cybersecurity analysis and threat detection</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>Problem Solving Master</h3>
+                    <p class="position">Udemy</p>
+                    <p>Advanced problem-solving techniques and algorithms</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>Full Stack Development</h3>
+                    <p class="position">Apna College</p>
+                    <p>Comprehensive full-stack web development bootcamp</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Let's Work Together</h2>
+            <div class="contact-content">
+                <h3>Let's Connect!</h3>
+                <p>I'm always excited to discuss new projects, creative ideas, or opportunities to be part of your
+                    vision.</p>
+
+                <div class="contact-info">
+                    <h4>Email</h4>
+                    <p><a href="mailto:dassuchit18@gmail.com">dassuchit18@gmail.com</a></p>
+
+                    <h4>Location</h4>
+                    <p>Bhubaneswar, India</p>
+
+                    <h4>Status</h4>
+                    <p>3rd Year CSE @ KIIT</p>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://github.com/Suchitdas18" target="_blank">GitHub</a>
+                    <a href="https://www.linkedin.com/in/suchit-das-348513280/" target="_blank">LinkedIn</a>
+                    <a href="https://twitter.com/suchitdas" target="_blank">Twitter</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p class="quote">"The best way to predict the future is to build it."</p>
+        <p class="copyright">Made with 💚 by Suchit Das © 2024</p>
+    </footer>
+</body>
+
+</html>
